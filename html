@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Course Drag & Drop</title>
+<style>
+    body { font-family: Arial; }
+    #courseList { width:250px; padding:0; list-style:none; border:1px solid #555; }
+    #courseList li { padding:10px; margin:5px; background:#eee; border:1px solid #777; cursor:grab; }
+    #updatedOrder { margin-top:20px; font-weight:bold; }
+</style>
+</head>
+
+<body>
+
+<h3>Drag & Drop Course List</h3>
+
+<ul id="courseList">
+    <li draggable="true">Python</li>
+    <li draggable="true">Data Science</li>
+    <li draggable="true">Machine Learning</li>
+    <li draggable="true">Web Development</li>
+    <li draggable="true">AI</li>
+</ul>
+
+<button onclick="showOrder()">Show Updated Order</button>
+<p id="updatedOrder"></p>
+
+<script>
+let dragItem;
+
+document.querySelectorAll("#courseList li").forEach(li => {
+    li.addEventListener("dragstart", () => dragItem = li);
+    li.addEventListener("dragover", e => e.preventDefault());
+    li.addEventListener("drop", () => {
+        if (dragItem !== li) li.before(dragItem);
+    });
+});
+
+function showOrder() {
+    let items = [...document.querySelectorAll("#courseList li")]
+                 .map(i => i.textContent).join(", ");
+    document.getElementById("updatedOrder").textContent = "Updated Order: " + items;
+}
+</script>
+
+</body>
+</html>
